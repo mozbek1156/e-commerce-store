@@ -6,18 +6,38 @@ const db = require('./db');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const ADMIN_PASSWORD = (process.env.ADMIN_PASSWORD && process.env.ADMIN_PASSWORD.trim() !== "")
+  ? process.env.ADMIN_PASSWORD
+  : 'admin123';
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'magaza-gizli-anahtar',
+  secret: process.env.SESSION_SECRET || 'magaza-gizli-anahtar-' + ADMIN_PASSWORD,
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 }
+  cookie: {
+    maxAge: 24 * 60 * 60 * 1000,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax'
+  }
 }));
+
+// Sayfalar
+app.get('/admin', (req, res) => {
+  // Frontend handles the login UI, but we can clear specific cookies if we wanted.
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+app.listen(PORT, () => {
+  console.log(`Sunucu aktif: Port ${PORT}`);
+});
 
 // ========== PUBLIC - Kategoriler & Kataloglar ==========
 app.get('/api/categories', (req, res) => {
