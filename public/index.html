@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaSepet - Alışverişin Yeni Adresi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- En Üst Bilgi Şeridi -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <a href="#"><i class="fas fa-headset"></i> Müşteri Hizmetleri: 0850 123 45 67</a>
+        <a href="#"><i class="fas fa-mobile-alt"></i> Mobil Uygulamamızı İndirin</a>
+      </div>
+      <div class="top-bar-right">
+        <a href="#">Sipariş Takibi</a>
+        <a href="#">Yardım & Destek</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ana Header (Logo, Arama, İkonlar) -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <i class="fas fa-shopping-bag"></i> MegaSepet
+      </a>
+
+      <div class="search-container">
+        <select class="search-category" id="searchCategorySelect">
+          <option value="">Tüm Kategoriler</option>
+        </select>
+        <input type="text" id="searchInput" class="search-input" placeholder="Aradığınız ürünü, markayı veya kategoriyi yazın..." autocomplete="off">
+        <button class="search-btn"><i class="fas fa-search"></i> ARA</button>
+      </div>
+
+      <div class="user-actions">
+        <a href="/admin" class="action-item">
+          <i class="far fa-user"></i>
+          <span>Hesabım</span>
+        </a>
+        <a href="#" class="action-item">
+          <span class="badge" id="favCount">4</span>
+          <i class="far fa-heart"></i>
+          <span>Favoriler</span>
+        </a>
+        <a href="#" class="action-item cart-btn">
+          <span class="badge" id="cartCount">2</span>
+          <i class="fas fa-shopping-cart"></i>
+          <div class="cart-text">
+            <span class="cart-label">Sepetim</span>
+            <span class="cart-total">3.798 TL</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Alt Header (Kategoriler & Çubuk) -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <div class="all-categories-btn" id="catBtn">
+        <i class="fas fa-bars"></i>
+        <span>KATEGORİLER</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active-link">Fırsat Ürünleri</a></li>
+        <li><a href="#">Çok Satanlar</a></li>
+        <li><a href="#">Elektronik</a></li>
+        <li><a href="#">Moda</a></li>
+        <li><a href="#">Ev & Yaşam</a></li>
+        <li><a href="#">Süpermarket</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Gizli Kategoiler Dropdown'u (Orijinal yapıdan uyarlama) -->
+  <div class="categories-dropdown" id="categories" style="display:none;">
+    <button type="button" class="category-pill active" data-category-id="">Tümü</button>
+  </div>
+
+  <main>
+    
+    <!-- Vitrin Grid -->
+    <section class="hero-grid container">
+      <!-- Sol -->
+      <div class="hero-banner large-banner">
+        <div class="banner-content">
+          <span class="banner-subtitle">HAFTANIN FIRSATI</span>
+          <h2>Yaz İndirimleri<br>Başladı!</h2>
+          <p>Seçili elektronik ve giyim ürünlerinde sadece bu hafta sonuna özel %50'ye varan dev indirim fırsatlarını kaçırmayın.</p>
+          <a href="#urunler" class="btn btn-primary">Hemen Alışverişe Başla <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="banner-placeholder-img">
+          <span>Büyük Kampanya Görseli (500x500px)</span>
+        </div>
+      </div>
+
+      <!-- Sağ Üst -->
+      <div class="hero-banner small-banner bg-blue">
+        <div class="banner-content">
+          <h3>Yeni Nesil<br>Akıllı Saatler</h3>
+          <a href="#" class="banner-link">Modelleri İncele <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- Sağ Alt -->
+      <div class="hero-banner small-banner bg-pink">
+        <div class="banner-content">
+          <h3>Kadın Moda<br>Yeni Sezon</h3>
+          <a href="#" class="banner-link">Koleksiyonu Gör <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Özellikler -->
+    <section class="features-strip container">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+        <div class="feature-text">
+          <h4>Ücretsiz Kargo</h4>
+          <p>500 TL üzeri alışverişlerde</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+        <div class="feature-text">
+          <h4>Kolay İade</h4>
+          <p>14 gün içinde koşulsuz</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="feature-text">
+          <h4>Güvenli Ödeme</h4>
+          <p>256-bit SSL şifreleme ile</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-phone-volume"></i></div>
+        <div class="feature-text">
+          <h4>7/24 Destek</h4>
+          <p>Müşteri hizmetleri hattımız</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dinamik Kataloglar -->
+    <section class="catalogs-section container" id="catalogsWrap"></section>
+
+    <!-- Ürünler Listesi -->
+    <section class="all-products-section container" id="urunler">
+      <div class="section-header">
+        <h2 class="section-title">Çok Satan Ürünler</h2>
+        <a href="#" class="view-all">Tümünü Gör <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="products">
+        <p class="loading" id="loading">Ürünler yükleniyor...</p>
+      </div>
+    </section>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal-content">
+        <button type="button" class="modal-close" id="closeModal">&times;</button>
+        <div class="modal-body" id="modalBody">
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 MegaSepet. Tüm Hakları Saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | MegaSepet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+
+  <!-- Login Screen -->
+  <div id="loginScreen">
+    <section class="login-box">
+      <h2><i class="fas fa-lock" style="color:var(--primary); margin-bottom:1rem; font-size:2rem; display:block;"></i> Yönetici Girişi</h2>
+      <form id="loginForm">
+        <input type="password" id="password" name="password" required placeholder="Yönetici şifreniz">
+        <button type="submit" class="btn btn-primary">Giriş Yap</button>
+      </form>
+      <p id="loginError" class="error-msg"></p>
+    </section>
+  </div>
+
+  <!-- Admin Application (hidden by default until logged in) -->
+  <div id="adminScreen" style="display:none; width:100%; height:100%;">
+    
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <i class="fas fa-shopping-bag"></i> MegaPanel
+      </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-item active" data-tab="productsTab">
+          <i class="fas fa-box"></i> Ürün Yönetimi
+        </div>
+        <div class="admin-nav-item" data-tab="categoriesTab">
+          <i class="fas fa-tags"></i> Kategoriler
+        </div>
+        <div class="admin-nav-item" data-tab="catalogsTab">
+          <i class="fas fa-layer-group"></i> Kataloglar
+        </div>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Siteyi Görüntüle</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Top Header -->
+      <header class="admin-top-header">
+        <div class="admin-header-title" id="currentViewTitle">Ürün Yönetimi</div>
+        <div class="admin-user">
+          <button type="button" class="btn btn-outline" id="logoutBtn" style="padding: 0.4rem 1rem; border-color:var(--border); color:var(--text);"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
+          <div class="admin-avatar">A</div>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace -->
+      <div class="admin-content-scroll">
+        
+        <!-- Ürünler Sekmesi -->
+        <div id="productsTab" class="tab-content active">
+          
+          <div class="admin-card add-product">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title" id="productFormTitle">Yeni Ürün Ekle</h2>
+            </div>
+            <form id="addProductForm">
+              <input type="hidden" id="editProductId">
+              
+              <div class="form-group full-width">
+                <label for="name">Ürün Adı *</label>
+                <input type="text" id="name" name="name" required placeholder="Örn: Akıllı Saat Serisi 8">
+              </div>
+              
+              <div class="form-group">
+                <label for="price">Fiyat / Etiket</label>
+                <input type="text" id="price" name="price" placeholder="Örn: 2.999 TL">
+              </div>
+              
+              <div class="form-group">
+                <label for="image_url">Görsel URL</label>
+                <input type="url" id="image_url" name="image_url" placeholder="https://...">
+              </div>
+
+              <div class="form-group">
+                <label for="category_id">Kategori</label>
+                <select id="category_id" name="category_id">
+                  <option value="">— Seçin —</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="catalog_id">Katalog</label>
+                <select id="catalog_id" name="catalog_id">
+                  <option value="">— Seçin —</option>
+                </select>
+              </div>
+              
+              <div class="form-group full-width">
+                <label for="description">Açıklama</label>
+                <textarea id="description" name="description" rows="3" placeholder="Ürün özelliklerini girin..."></textarea>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="saveProductBtn" style="flex:1;">Kaydet</button>
+                <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none; flex:1;">İptal</button>
+              </div>
+            </form>
+            <p id="addError" class="error-msg"></p>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title">Mevcut Ürünler</h2>
+            </div>
+            <div id="adminProductList" class="products-grid"></div>
+          </div>
+
+        </div>
+
+        <!-- Kategoriler Sekmesi -->
+        <div id="categoriesTab" class="tab-content">
+          <div class="admin-card add-product">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title" id="catFormTitle">Yeni Kategori Ekle</h2>
+            </div>
+            <form id="categoryForm">
+              <input type="hidden" id="editCatId">
+              <div class="form-group">
+                <label>Kategori Adı *</label>
+                <input type="text" id="catName" required>
+              </div>
+              <div class="form-group">
+                <label>Sıralama (Sayı)</label>
+                <input type="number" id="catSortOrder" value="0">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Kaydet</button>
+                <button type="button" class="btn btn-outline" id="cancelCatEditBtn" style="display:none; flex:1;">İptal</button>
+              </div>
+            </form>
+            <p id="catError" class="error-msg"></p>
+          </div>
+          
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title">Mevcut Kategoriler</h2>
+            </div>
+            <div id="adminCategoryList" class="admin-grid"></div>
+          </div>
+        </div>
+
+        <!-- Kataloglar Sekmesi -->
+        <div id="catalogsTab" class="tab-content">
+          <div class="admin-card add-product">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title" id="catlFormTitle">Yeni Katalog Ekle</h2>
+            </div>
+            <form id="catalogForm">
+              <input type="hidden" id="editCatlId">
+              <div class="form-group full-width">
+                <label>Katalog Adı *</label>
+                <input type="text" id="catlName" required>
+              </div>
+              <div class="form-group full-width">
+                <label>Açıklama</label>
+                <textarea id="catlDescription" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Sıralama (Sayı)</label>
+                <input type="number" id="catlSortOrder" value="0">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Kaydet</button>
+                <button type="button" class="btn btn-outline" id="cancelCatlEditBtn" style="display:none; flex:1;">İptal</button>
+              </div>
+            </form>
+            <p id="catlError" class="error-msg"></p>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2 class="admin-card-title">Mevcut Kataloglar</h2>
+            </div>
+            <div id="adminCatalogList" class="admin-grid"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
