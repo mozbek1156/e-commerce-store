@@ -27,16 +27,11 @@ app.use(session({
 
 // Sayfalar
 app.get('/admin', (req, res) => {
-  // Frontend handles the login UI, but we can clear specific cookies if we wanted.
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-app.listen(PORT, () => {
-  console.log(`Sunucu aktif: Port ${PORT}`);
 });
 
 // ========== PUBLIC - Kategoriler & Kataloglar ==========
@@ -293,6 +288,6 @@ app.get('/', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Mağaza sitesi çalışıyor: http://localhost:${PORT}`);
-  console.log(`Admin panel: http://localhost:${PORT}/admin`);
+  console.log(`Sunucu aktif: Port ${PORT}`);
+  console.log(`Admin panel şifresi: ${ADMIN_PASSWORD}`);
 });
