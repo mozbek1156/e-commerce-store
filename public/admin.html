@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Panel | MegaSepet</title>
+  <title>Admin Panel | Votex</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -21,13 +21,16 @@
     </section>
   </div>
 
+  <!-- Overlay for mobile sidebar -->
+  <div class="admin-overlay" id="adminOverlay"></div>
+
   <!-- Admin Application (hidden by default until logged in) -->
   <div id="adminScreen" style="display:none; width:100%; height:100%;">
     
     <!-- Sidebar -->
     <aside class="admin-sidebar">
       <div class="admin-brand">
-        <i class="fas fa-shopping-bag"></i> MegaPanel
+        <i class="fas fa-shopping-bag"></i> Votex Panel
       </div>
       <nav class="admin-nav">
         <div class="admin-nav-item active" data-tab="productsTab">
@@ -49,7 +52,12 @@
     <main class="admin-main">
       <!-- Top Header -->
       <header class="admin-top-header">
-        <div class="admin-header-title" id="currentViewTitle">Ürün Yönetimi</div>
+        <div class="admin-header-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="admin-header-title" id="currentViewTitle">Ürün Yönetimi</div>
+        </div>
         <div class="admin-user">
           <button type="button" class="btn btn-outline" id="logoutBtn" style="padding: 0.4rem 1rem; border-color:var(--border); color:var(--text);"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
           <div class="admin-avatar">A</div>

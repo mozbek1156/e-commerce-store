@@ -8,6 +8,8 @@ const adminProductList = document.getElementById('adminProductList');
 const logoutBtn = document.getElementById('logoutBtn');
 const categorySelect = document.getElementById('category_id');
 const catalogSelect = document.getElementById('catalog_id');
+const sidebarToggle = document.getElementById('sidebarToggle');
+const adminSidebar = document.querySelector('.admin-sidebar');
 
 async function checkAuth() {
   try {
@@ -56,6 +58,33 @@ logoutBtn.addEventListener('click', async () => {
   loginScreen.style.display = 'block';
   logoutBtn.style.display = 'none';
   document.getElementById('password').value = '';
+});
+
+// --- SIDEBAR TOGGLE ---
+const adminOverlay = document.getElementById('adminOverlay');
+
+if (sidebarToggle) {
+  sidebarToggle.addEventListener('click', () => {
+    adminSidebar.classList.toggle('show');
+    if (adminOverlay) adminOverlay.classList.toggle('active');
+  });
+}
+
+if (adminOverlay) {
+  adminOverlay.addEventListener('click', () => {
+    adminSidebar.classList.remove('show');
+    adminOverlay.classList.remove('active');
+  });
+}
+
+// Close sidebar when clicking a nav item on mobile
+document.querySelectorAll('.admin-nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    if (window.innerWidth <= 768) {
+      adminSidebar.classList.remove('show');
+      if (adminOverlay) adminOverlay.classList.remove('active');
+    }
+  });
 });
 
 // ==========  GELİŞTİRİLMİŞ ADMİN İŞLEMLERİ ==========
