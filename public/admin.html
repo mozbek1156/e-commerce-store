@@ -89,7 +89,12 @@
               
               <div class="form-group">
                 <label for="image_url">Görsel URL</label>
-                <input type="url" id="image_url" name="image_url" placeholder="https://...">
+                <div style="display: flex; gap: 0.5rem;">
+                  <input type="url" id="image_url" name="image_url" placeholder="https://..." style="flex: 1;">
+                  <button type="button" class="btn btn-outline" style="white-space: nowrap; display: flex; align-items: center; gap: 0.3rem;" onclick="alert('Resim yükleme özelliği yakında aktif edilecektir.')">
+                    <i class="fas fa-upload"></i> Dosya Seç
+                  </button>
+                </div>
               </div>
 
               <div class="form-group">

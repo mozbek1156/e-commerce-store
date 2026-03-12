@@ -12,6 +12,8 @@ const sidebarToggle = document.getElementById('sidebarToggle');
 const adminSidebar = document.querySelector('.admin-sidebar');
 
 async function checkAuth() {
+  loginScreen.style.display = 'flex'; // Ensure login is visible by default
+  adminScreen.style.display = 'none';
   try {
     const res = await fetch('/api/admin/check');
     const data = await res.json();
@@ -21,8 +23,13 @@ async function checkAuth() {
       logoutBtn.style.display = 'inline-block';
       loadCategoriesAndCatalogs();
       loadAdminProducts();
+    } else {
+      // Not logged in, stay on login screen
+      loginScreen.style.display = 'flex';
     }
-  } catch (_) {}
+  } catch (_) {
+    loginScreen.style.display = 'flex';
+  }
 }
 
 checkAuth();
